@@ -37,6 +37,8 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { APP_DISPLAY_NAME } from "@/components/shell/AppGlyph";
+import type { AppId } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { isMac } from "@/lib/platform";
 import type {
@@ -74,6 +76,7 @@ interface ProviderCardActionsProps {
   onDelete: () => void;
   onDuplicate?: () => void;
   onCopyConfiguration?: () => void;
+  copyToApp?: { targets: readonly AppId[]; onSelect: (app: AppId) => void };
   onTest?: () => void;
   isTesting?: boolean;
   onConfigureUsage?: () => void;
@@ -95,6 +98,7 @@ export function ProviderCardActions({
   onDelete,
   onDuplicate,
   onCopyConfiguration,
+  copyToApp,
   onTest,
   isTesting,
   onConfigureUsage,
@@ -104,6 +108,7 @@ export function ProviderCardActions({
   const { t } = useTranslation();
   const copyDescriptionId = useId();
   const { status, buttons, move, menuItems = [] } = presentation;
+  const hasCopyTargets = Boolean(copyToApp?.targets.length);
 
   return (
     <div className="flex shrink-0 items-center gap-2">
@@ -234,6 +239,31 @@ export function ProviderCardActions({
               </DropdownMenuShortcut>
             </DropdownMenuItem>
           )}
+          {copyToApp && hasCopyTargets && (
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>
+                {t("provider.transfer.chooseTarget", {
+                  defaultValue: "复制到其他应用",
+                })}
+                <ChevronRight
+                  aria-hidden="true"
+                  className="ml-auto h-3.5 w-3.5 text-fg-3"
+                />
+              </DropdownMenuSubTrigger>
+              <DropdownMenuPortal>
+                <DropdownMenuSubContent className="max-h-72 overflow-y-auto">
+                  {copyToApp.targets.map((app) => (
+                    <DropdownMenuItem
+                      key={app}
+                      onSelect={() => copyToApp.onSelect(app)}
+                    >
+                      {APP_DISPLAY_NAME[app]}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuSubContent>
+              </DropdownMenuPortal>
+            </DropdownMenuSub>
+          )}
           {onDuplicate && (
             <DropdownMenuItem onSelect={onDuplicate}>
               {onCopyConfiguration
@@ -253,6 +283,7 @@ export function ProviderCardActions({
             </DropdownMenuItem>
           )}
           {(onCopyConfiguration ||
+            hasCopyTargets ||
             onDuplicate ||
             onTest ||
             onConfigureUsage) && <DropdownMenuSeparator />}

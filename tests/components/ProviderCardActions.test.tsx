@@ -47,6 +47,57 @@ describe("ProviderCardActions — mode items in the more menu", () => {
     expect(copy).toHaveBeenCalledOnce();
     expect(duplicate).not.toHaveBeenCalled();
   });
+
+  it("copies directly to a chosen app without invoking the clipboard action", async () => {
+    const onSelect = vi.fn();
+    const copy = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <ProviderCardActions
+        providerName="Gateway"
+        presentation={{ buttons: [], chips: [] }}
+        onEdit={vi.fn()}
+        onDelete={vi.fn()}
+        onCopyConfiguration={copy}
+        copyToApp={{ targets: ["omp", "pi"], onSelect }}
+      />,
+    );
+    await user.click(
+      screen.getByRole("button", { name: "providerCard.action.more" }),
+    );
+    await user.click(screen.getByRole("menuitem", { name: "复制到其他应用" }));
+    const submenu = (await screen.findAllByRole("menu")).at(-1)!;
+    const targets = within(submenu).getAllByRole("menuitem");
+    expect(targets.map((item) => item.textContent)).toEqual(["Oh My Pi", "Pi"]);
+    fireEvent.keyDown(within(submenu).getByRole("menuitem", { name: "Pi" }), {
+      key: "Enter",
+    });
+    expect(onSelect.mock.calls).toEqual([["pi"]]);
+    expect(copy).not.toHaveBeenCalled();
+  });
+
+  it("omits the copy-to submenu when no other app is available", async () => {
+    const user = userEvent.setup();
+    render(
+      <ProviderCardActions
+        providerName="Gateway"
+        presentation={{ buttons: [], chips: [] }}
+        onEdit={vi.fn()}
+        onDelete={vi.fn()}
+        onDuplicate={vi.fn()}
+        copyToApp={{ targets: [], onSelect: vi.fn() }}
+      />,
+    );
+    await user.click(
+      screen.getByRole("button", { name: "providerCard.action.more" }),
+    );
+    expect(
+      screen.queryByRole("menuitem", { name: "复制到其他应用" }),
+    ).toBeNull();
+    expect(
+      screen.getByRole("menuitem", { name: "provider.duplicate" }),
+    ).toBeVisible();
+  });
   it("lists them first", async () => {
     const onSelect = vi.fn();
     const { user, menu } = await openMenu({

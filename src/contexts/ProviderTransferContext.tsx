@@ -41,15 +41,18 @@ export function providerTransferDropTarget(
   return app && APP_IDS.includes(app) ? app : null;
 }
 
-const ProviderTransferContext = createContext<ProviderTransferControls | null>(
-  null,
-);
+type ProviderTransferScopeValue = ProviderTransferControls & {
+  targets: readonly AppId[];
+};
+
+const ProviderTransferContext =
+  createContext<ProviderTransferScopeValue | null>(null);
 
 export function ProviderTransferScope({
   value,
   children,
 }: {
-  value: ProviderTransferControls;
+  value: ProviderTransferScopeValue;
   children: ReactNode;
 }) {
   const { t } = useTranslation();

@@ -674,6 +674,15 @@ export function ProviderCard({
             onCopyConfiguration={
               transfer ? () => transfer.copy(provider, appId) : undefined
             }
+            copyToApp={
+              transfer
+                ? {
+                    targets: transfer.targets,
+                    onSelect: (target) =>
+                      transfer.copyTo(provider, appId, target),
+                  }
+                : undefined
+            }
             providerName={provider.name}
             presentation={presentation}
             onEdit={() => onEdit(provider)}

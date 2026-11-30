@@ -229,6 +229,13 @@ function App() {
     }),
     [settingsData?.visibleApps],
   );
+  const providerCopyTargets = useMemo(
+    () =>
+      orderAppIds(settingsData?.appOrder).filter(
+        (app) => app !== activeApp && visibleApps[app],
+      ),
+    [activeApp, settingsData?.appOrder, visibleApps],
+  );
 
   const getFirstVisibleApp = (): AppId => {
     return (
@@ -1979,7 +1986,9 @@ function App() {
     </WindowControlsContext.Provider>
   );
   return (
-    <ProviderTransferScope value={providerTransfer.controls}>
+    <ProviderTransferScope
+      value={{ ...providerTransfer.controls, targets: providerCopyTargets }}
+    >
       {content}
     </ProviderTransferScope>
   );

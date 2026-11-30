@@ -287,6 +287,7 @@
       "drag": "Yapılandırmayı kopyalamak için kenar çubuğundaki bir uygulamaya sürükleyin",
       "preview": "Kopyalanan sağlayıcı bilgileri dolduruldu. Eklemek için gözden geçirip kaydedin.",
       "copyTo": "{{app}} uygulamasına kopyala",
+      "chooseTarget": "Başka bir uygulamaya kopyala",
       "cardLabel": "Sağlayıcı {{name}}",
       "clipboardEmpty": "Panoda sağlayıcı yapılandırması yok. Önce bir sağlayıcı kartından yapılandırmayı kopyalayın.",
       "clipboardReadFailed": "Pano okunamadı. Yeniden deneyin veya sistemin yapıştırma kısayolunu kullanın.",
