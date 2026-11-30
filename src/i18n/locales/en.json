@@ -310,6 +310,7 @@
       "drag": "Drag to an app in the sidebar to copy configuration",
       "preview": "Copied provider details are filled in. Review and save to add.",
       "copyTo": "Copy to {{app}}",
+      "chooseTarget": "Copy to another app",
       "cardLabel": "Provider {{name}}",
       "clipboardEmpty": "The clipboard has no provider configuration. Copy one from a provider card first.",
       "clipboardReadFailed": "Could not read the clipboard. Try again or use the system paste shortcut.",

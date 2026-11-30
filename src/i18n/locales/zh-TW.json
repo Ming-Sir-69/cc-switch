@@ -310,6 +310,7 @@
       "drag": "拖曳到左側應用程式以複製設定",
       "preview": "已帶入複製的供應商資訊，檢查後儲存即可新增。",
       "copyTo": "複製到 {{app}}",
+      "chooseTarget": "複製到其他應用程式",
       "cardLabel": "供應商 {{name}}",
       "clipboardEmpty": "剪貼簿中沒有供應商設定，請先從供應商卡片複製設定。",
       "clipboardReadFailed": "無法讀取剪貼簿，請重試或使用系統貼上快捷鍵。",

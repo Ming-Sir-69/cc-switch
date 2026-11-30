@@ -310,6 +310,7 @@
       "drag": "拖到左侧应用以复制配置",
       "preview": "已带入复制的供应商信息，检查后保存即可添加。",
       "copyTo": "复制到 {{app}}",
+      "chooseTarget": "复制到其他应用",
       "cardLabel": "供应商 {{name}}",
       "clipboardEmpty": "剪贴板中没有供应商配置，请先从供应商卡片复制配置。",
       "clipboardReadFailed": "无法读取剪贴板，请重试或使用系统粘贴快捷键。",
